@@ -1,0 +1,19 @@
+--- !tapi-tbd
+tbd-version:           4
+targets:               [ armv7-ios, armv7s-ios, arm64-ios, arm64e-ios, arm64e.x1-ios ]
+flags:                 [ flat_namespace ]
+install-name:          /System/Library/PrivateFrameworks/PerceptionDaemon.framework/PerceptionDaemon
+current-version:       0
+compatibility-version: 0
+exports:
+  - targets:              [ armv7-ios, armv7s-ios, arm64-ios, arm64e-ios, arm64e.x1-ios ]
+    symbols:              [ __ZN12ATRingBuffer5clearEv,
+                            __ZN12ATRingBuffer5storeEP15AudioBufferListyj,
+                            __ZN12ATRingBufferC1E27AudioStreamBasicDescriptioni,
+                            __ZN12ATRingBufferC2E27AudioStreamBasicDescriptioni,
+                            __ZNK12ATRingBuffer13getTimeBoundsEv,
+                            __ZNK12ATRingBuffer14capacityFramesEv,
+                            __ZNK12ATRingBuffer18fetchAllWithZeroesEP15AudioBufferListyjPjS2_S2_,
+                            __ZNK12ATRingBuffer5fetchEP15AudioBufferListyj ]
+    objc-classes:         [ PhotosExceptionHandler ]
+...

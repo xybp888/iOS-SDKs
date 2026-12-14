@@ -1,0 +1,466 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.4 (swiftlang-6.4.4.3.15 clang-2100.5.3.3)
+// swift-module-flags: -target arm64e-apple-ios27.3 -enable-objc-interop -target-arch-variant arm64e.x1 -enable-library-evolution -language-mode 6 -O -library-level api -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility -enable-experimental-feature DebugDescriptionMacro -user-module-version 9.206 -module-name IdentityDocumentServices
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.4
+public import Foundation
+public import Swift
+public import _Concurrency
+public import _StringProcessing
+public import _SwiftConcurrencyShims
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct IdentityDocumentWebPresentmentRawRequestValidator {
+  public init()
+  public func validateISO18013MobileDocumentRequest(_ requestData: Foundation::Data, origin: Foundation::URL) throws -> IdentityDocumentServices::ISO18013MobileDocumentRequest
+  @available(iOS 27.3, macOS 27.3, *)
+  public func validateOpenID4VPRequest(_ requestData: Foundation::Data, exchangeProtocol: IdentityDocumentServices::OpenID4VPExchangeProtocolIdentifier, origin: Foundation::URL) throws -> IdentityDocumentServices::OpenID4VPRequest
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct ISO18013MobileDocumentRequest : IdentityDocumentServices::IdentityDocumentWebPresentmentRequest {
+  public var presentmentRequests: [IdentityDocumentServices::ISO18013MobileDocumentRequest.IdentityDocumentServices::PresentmentRequest]
+  public var requestAuthentications: [IdentityDocumentServices::ISO18013MobileDocumentRequest.IdentityDocumentServices::RequestAuthentication]
+  public init(presentmentRequests: [IdentityDocumentServices::ISO18013MobileDocumentRequest.IdentityDocumentServices::PresentmentRequest], requestAuthentications: [IdentityDocumentServices::ISO18013MobileDocumentRequest.IdentityDocumentServices::RequestAuthentication])
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::ISO18013MobileDocumentRequest {
+  public struct RequestAuthentication : Swift::Sendable {
+    public var authenticationCertificateChain: [Security::SecCertificate] {
+      get
+      set
+    }
+    public init(authenticationCertificateChain: [Security::SecCertificate])
+  }
+  public struct PresentmentRequest : Swift::Sendable {
+    public var documentRequestSets: [IdentityDocumentServices::ISO18013MobileDocumentRequest.IdentityDocumentServices::DocumentRequestSet]
+    public var isMandatory: Swift::Bool
+    public init(documentRequestSets: [IdentityDocumentServices::ISO18013MobileDocumentRequest.IdentityDocumentServices::DocumentRequestSet], isMandatory: Swift::Bool)
+  }
+  public struct DocumentRequestSet : Swift::Sendable {
+    public var requests: [IdentityDocumentServices::ISO18013MobileDocumentRequest.IdentityDocumentServices::DocumentRequest]
+    public init(requests: [IdentityDocumentServices::ISO18013MobileDocumentRequest.IdentityDocumentServices::DocumentRequest])
+  }
+  public struct DocumentRequest : Swift::Sendable {
+    public var documentType: Swift::String
+    public var namespaces: [Swift::String : [Swift::String : IdentityDocumentServices::ISO18013MobileDocumentRequest.IdentityDocumentServices::ElementInfo]]
+    @available(iOS 27.0, macOS 27.0, *)
+    public var issuerKeyIdentifiers: [Foundation::Data]
+    public init(documentType: Swift::String, namespaces: [Swift::String : [Swift::String : IdentityDocumentServices::ISO18013MobileDocumentRequest.IdentityDocumentServices::ElementInfo]])
+    @available(iOS 27.0, macOS 27.0, *)
+    public init(documentType: Swift::String, namespaces: [Swift::String : [Swift::String : IdentityDocumentServices::ISO18013MobileDocumentRequest.IdentityDocumentServices::ElementInfo]], issuerKeyIdentifiers: [Foundation::Data])
+  }
+  public struct ElementInfo : Swift::Sendable {
+    public var isRetaining: Swift::Bool
+    public init(isRetaining: Swift::Bool)
+  }
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct ISO18013MobileDocumentResponse : IdentityDocumentServices::IdentityDocumentWebPresentmentResponse {
+  public let responseData: Foundation::Data
+  public init(responseData: Foundation::Data)
+}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct DigitalCredentialsQuery : Swift::Sendable {
+  public var credentials: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::CredentialQuery]
+  public var credentialSets: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::CredentialSetQuery]
+  public init(credentials: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::CredentialQuery], credentialSets: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::CredentialSetQuery] = [])
+}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::DigitalCredentialsQuery {
+  public struct CredentialQuery : Swift::Sendable {
+    public var id: Swift::String
+    public var format: IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::CredentialFormat
+    public var multiple: Swift::Bool
+    public var meta: IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::Metadata
+    public var trustedAuthorities: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::TrustedAuthoritiesQuery]
+    public var requireCryptographicHolderBinding: Swift::Bool
+    public var claims: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::ClaimsQuery]
+    public var claimSets: [Swift::Set<Swift::String>]
+    public init(id: Swift::String, format: IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::CredentialFormat, multiple: Swift::Bool = false, meta: IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::Metadata, trustedAuthorities: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::TrustedAuthoritiesQuery] = [], requireCryptographicHolderBinding: Swift::Bool = true, claims: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::ClaimsQuery] = [], claimSets: [Swift::Set<Swift::String>] = [])
+  }
+  public struct TrustedAuthoritiesQuery : Swift::Sendable {
+    public enum AuthorityType : Swift::String, Swift::Sendable {
+      case authorityKeyIdentifier
+      case etsiTrustedList
+      case openIDFederation
+      public init?(rawValue: Swift::String)
+      @available(macOS 27.3, iOS 27.3, *)
+      @available(tvOS, unavailable)
+      @available(watchOS, unavailable)
+      @available(visionOS, unavailable)
+      public typealias RawValue = Swift::String
+      public var rawValue: Swift::String {
+        get
+      }
+    }
+    public var type: IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::TrustedAuthoritiesQuery.IdentityDocumentServices::AuthorityType
+    public var values: [Swift::String]
+    public init(type: IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::TrustedAuthoritiesQuery.IdentityDocumentServices::AuthorityType, values: [Swift::String])
+  }
+  public enum CredentialFormat : Swift::Sendable {
+    case msoMDoc
+    case dcSDJWT
+    case unknown
+    public static func == (a: IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::CredentialFormat, b: IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::CredentialFormat) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+  public struct Metadata : Swift::Sendable {
+    public var documentType: Swift::String?
+    public var verifiableCredentialTypes: [Swift::String]
+    public init(documentType: Swift::String? = nil, verifiableCredentialTypes: [Swift::String] = [])
+  }
+  public struct ClaimsQuery : Swift::Sendable {
+    public var id: Swift::String?
+    public var path: IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::ClaimsQuery.IdentityDocumentServices::ClaimPath
+    public var values: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::ClaimsQuery.IdentityDocumentServices::AcceptedValue]
+    public var intentToRetain: Swift::Bool?
+    public init(id: Swift::String? = nil, path: IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::ClaimsQuery.IdentityDocumentServices::ClaimPath, values: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::ClaimsQuery.IdentityDocumentServices::AcceptedValue] = [], intentToRetain: Swift::Bool? = nil)
+    public struct ClaimPath : Swift::Sendable, Swift::ExpressibleByArrayLiteral {
+      public var components: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::ClaimsQuery.IdentityDocumentServices::PathComponent]
+      public init(_ components: [IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::ClaimsQuery.IdentityDocumentServices::PathComponent])
+      public init(arrayLiteral elements: IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::ClaimsQuery.IdentityDocumentServices::PathComponent...)
+      @available(macOS 27.3, iOS 27.3, *)
+      @available(tvOS, unavailable)
+      @available(watchOS, unavailable)
+      @available(visionOS, unavailable)
+      public typealias ArrayLiteralElement = IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::ClaimsQuery.IdentityDocumentServices::PathComponent
+    }
+    public enum PathComponent : Swift::Sendable {
+      case key(Swift::String)
+      case allArrayElements
+      case arrayElement(index: Swift::UInt)
+    }
+    public enum AcceptedValue : Swift::Sendable {
+      case string(Swift::String)
+      case integer(Swift::Int)
+      case boolean(Swift::Bool)
+    }
+  }
+  public struct CredentialSetQuery : Swift::Sendable {
+    public var options: [Swift::Set<Swift::String>]
+    public var isRequired: Swift::Bool
+    public init(options: [Swift::Set<Swift::String>], isRequired: Swift::Bool = true)
+  }
+}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public enum OpenID4VPExchangeProtocolIdentifier : Swift::String, Swift::Sendable {
+  case unsignedV1
+  case signedV1
+  case multisignedV1
+  public init?(rawValue: Swift::String)
+  @available(macOS 27.3, iOS 27.3, *)
+  @available(tvOS, unavailable)
+  @available(watchOS, unavailable)
+  @available(visionOS, unavailable)
+  public typealias RawValue = Swift::String
+  public var rawValue: Swift::String {
+    get
+  }
+}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct OpenID4VPRequest : IdentityDocumentServices::IdentityDocumentWebPresentmentRequest {
+  public var exchangeProtocol: IdentityDocumentServices::OpenID4VPExchangeProtocolIdentifier
+  public var query: IdentityDocumentServices::DigitalCredentialsQuery
+  public var requestAuthentications: [IdentityDocumentServices::OpenID4VPRequest.IdentityDocumentServices::RequestAuthentication]
+  public init(exchangeProtocol: IdentityDocumentServices::OpenID4VPExchangeProtocolIdentifier, query: IdentityDocumentServices::DigitalCredentialsQuery, requestAuthentications: [IdentityDocumentServices::OpenID4VPRequest.IdentityDocumentServices::RequestAuthentication])
+}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::OpenID4VPRequest {
+  public struct RequestAuthentication : Swift::Sendable {
+    public var prefix: IdentityDocumentServices::OpenID4VPRequest.IdentityDocumentServices::ClientIdentifierPrefix?
+    public var identifier: Swift::String
+    public var clientIdentifier: Swift::String {
+      get
+    }
+    public var certificateChain: [Security::SecCertificate] {
+      get
+      set
+    }
+    public init(prefix: IdentityDocumentServices::OpenID4VPRequest.IdentityDocumentServices::ClientIdentifierPrefix?, identifier: Swift::String, certificateChain: [Security::SecCertificate])
+  }
+  public struct ClientIdentifierPrefix : Swift::RawRepresentable, Swift::Hashable, Swift::Sendable {
+    public let rawValue: Swift::String
+    public init(rawValue: Swift::String)
+    public static let x509_SAN_DNS: IdentityDocumentServices::OpenID4VPRequest.IdentityDocumentServices::ClientIdentifierPrefix
+    public static let x509Hash: IdentityDocumentServices::OpenID4VPRequest.IdentityDocumentServices::ClientIdentifierPrefix
+    public static let openIDFederation: IdentityDocumentServices::OpenID4VPRequest.IdentityDocumentServices::ClientIdentifierPrefix
+    public static let decentralizedIdentifier: IdentityDocumentServices::OpenID4VPRequest.IdentityDocumentServices::ClientIdentifierPrefix
+    public static let verifierAttestation: IdentityDocumentServices::OpenID4VPRequest.IdentityDocumentServices::ClientIdentifierPrefix
+    @available(macOS 27.3, iOS 27.3, *)
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    @available(visionOS, unavailable)
+    public typealias RawValue = Swift::String
+  }
+}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct OpenID4VPResponse : IdentityDocumentServices::IdentityDocumentWebPresentmentResponse {
+  public let exchangeProtocol: IdentityDocumentServices::OpenID4VPExchangeProtocolIdentifier
+  public let responseData: Foundation::Data
+  public init(exchangeProtocol: IdentityDocumentServices::OpenID4VPExchangeProtocolIdentifier, responseData: Foundation::Data)
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct IdentityDocumentPresentmentError : Foundation::LocalizedError {
+  public enum Code : Swift::Int, Swift::Sendable {
+    case unknown
+    case invalidRequest
+    case requestInProgress
+    case cancelled
+    case notEntitled
+    public init?(rawValue: Swift::Int)
+    @available(macOS 26.0, iOS 26.0, *)
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    @available(visionOS, unavailable)
+    public typealias RawValue = Swift::Int
+    public var rawValue: Swift::Int {
+      get
+    }
+  }
+  public let code: IdentityDocumentServices::IdentityDocumentPresentmentError.IdentityDocumentServices::Code
+  public let debugDescription: Swift::String
+  public static let unknown: IdentityDocumentServices::IdentityDocumentPresentmentError.IdentityDocumentServices::Code
+  public static let invalidRequest: IdentityDocumentServices::IdentityDocumentPresentmentError.IdentityDocumentServices::Code
+  public static let requestInProgress: IdentityDocumentServices::IdentityDocumentPresentmentError.IdentityDocumentServices::Code
+  public static let cancelled: IdentityDocumentServices::IdentityDocumentPresentmentError.IdentityDocumentServices::Code
+  public static let notEntitled: IdentityDocumentServices::IdentityDocumentPresentmentError.IdentityDocumentServices::Code
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::IdentityDocumentPresentmentError.IdentityDocumentServices::Code {
+  public static func ~= (lhs: IdentityDocumentServices::IdentityDocumentPresentmentError.IdentityDocumentServices::Code, rhs: any Swift::Error) -> Swift::Bool
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct IdentityDocumentWebPresentmentRawRequest : Swift::Sendable {
+  public enum RequestType : Swift::Sendable {
+    case iso18013MobileDocument
+    @available(iOS 27.3, macOS 27.3, *)
+    case openID4VP(IdentityDocumentServices::OpenID4VPExchangeProtocolIdentifier)
+  }
+  public var requestType: IdentityDocumentServices::IdentityDocumentWebPresentmentRawRequest.IdentityDocumentServices::RequestType
+  public var requestData: Foundation::Data
+  public init(requestType: IdentityDocumentServices::IdentityDocumentWebPresentmentRawRequest.IdentityDocumentServices::RequestType, requestData: Foundation::Data)
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public protocol IdentityDocumentWebPresentmentRequest : Swift::Sendable {
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public protocol IdentityDocumentWebPresentmentResponse : Swift::Sendable {
+}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::IdentityDocumentProviderRegistrationStore {
+  public enum RegistrationError : Foundation::LocalizedError {
+    case unknown
+    case invalidRequest
+    case notAuthorized
+    case notSupported
+    public static func == (a: IdentityDocumentServices::IdentityDocumentProviderRegistrationStore.IdentityDocumentServices::RegistrationError, b: IdentityDocumentServices::IdentityDocumentProviderRegistrationStore.IdentityDocumentServices::RegistrationError) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public actor IdentityDocumentProviderRegistrationStore {
+  public var status: IdentityDocumentServices::IdentityDocumentProviderRegistrationStore.IdentityDocumentServices::Status {
+    get async
+  }
+  public var registrations: [any IdentityDocumentServices::IdentityDocumentRegistration] {
+    get async throws
+  }
+  public init()
+  public func addRegistration(_ registration: some IdentityDocumentRegistration) async throws
+  public func removeRegistration(forDocumentIdentifier documentIdentifier: Swift::String) async throws
+  @objc deinit
+  @_semantics("defaultActor") nonisolated final public var unownedExecutor: _Concurrency::UnownedSerialExecutor {
+    get
+  }
+}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::IdentityDocumentProviderRegistrationStore {
+  public enum Status : Swift::Sendable {
+    case authorized
+    case notDetermined
+    case notAuthorized
+    case notSupported
+    public static func == (a: IdentityDocumentServices::IdentityDocumentProviderRegistrationStore.IdentityDocumentServices::Status, b: IdentityDocumentServices::IdentityDocumentProviderRegistrationStore.IdentityDocumentServices::Status) -> Swift::Bool
+    public func hash(into hasher: inout Swift::Hasher)
+    public var hashValue: Swift::Int {
+      get
+    }
+  }
+}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public protocol IdentityDocumentRegistration : Swift::Sendable {
+  var documentIdentifier: Swift::String { get }
+}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct MobileDocumentRegistration : IdentityDocumentServices::IdentityDocumentRegistration {
+  public var mobileDocumentType: Swift::String
+  @available(iOS 27.0, *)
+  public var supportedIssuerKeyIdentifiers: [Foundation::Data]
+  public var supportedAuthorityKeyIdentifiers: [Foundation::Data]
+  public var documentIdentifier: Swift::String
+  public var invalidationDate: Foundation::Date?
+  public init(mobileDocumentType: Swift::String, supportedAuthorityKeyIdentifiers: [Foundation::Data], documentIdentifier: Swift::String = UUID().uuidString, invalidationDate: Foundation::Date? = nil)
+  @available(iOS 27.0, *)
+  public init(mobileDocumentType: Swift::String, supportedIssuerKeyIdentifiers: [Foundation::Data], supportedAuthorityKeyIdentifiers: [Foundation::Data], documentIdentifier: Swift::String = UUID().uuidString, invalidationDate: Foundation::Date? = nil)
+}
+@available(iOS 27.3, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct VerifiableCredentialRegistration : IdentityDocumentServices::IdentityDocumentRegistration {
+  public var verifiableCredentialTypes: [Swift::String]
+  public var supportedIssuerKeyIdentifiers: [Foundation::Data]
+  public var supportedAuthorityKeyIdentifiers: [Foundation::Data]
+  public var documentIdentifier: Swift::String
+  public var invalidationDate: Foundation::Date?
+  public init(verifiableCredentialTypes: [Swift::String], supportedIssuerKeyIdentifiers: [Foundation::Data] = [], supportedAuthorityKeyIdentifiers: [Foundation::Data], documentIdentifier: Swift::String = UUID().uuidString, invalidationDate: Foundation::Date? = nil)
+}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::OpenID4VPExchangeProtocolIdentifier : Swift::Equatable {}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::OpenID4VPExchangeProtocolIdentifier : Swift::Hashable {}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::OpenID4VPExchangeProtocolIdentifier : Swift::RawRepresentable {}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::CredentialFormat : Swift::Equatable {}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::CredentialFormat : Swift::Hashable {}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::TrustedAuthoritiesQuery.IdentityDocumentServices::AuthorityType : Swift::Equatable {}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::TrustedAuthoritiesQuery.IdentityDocumentServices::AuthorityType : Swift::Hashable {}
+@available(iOS 27.3, macOS 27.3, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::DigitalCredentialsQuery.IdentityDocumentServices::TrustedAuthoritiesQuery.IdentityDocumentServices::AuthorityType : Swift::RawRepresentable {}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::IdentityDocumentProviderRegistrationStore.IdentityDocumentServices::Status : Swift::Equatable {}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::IdentityDocumentProviderRegistrationStore.IdentityDocumentServices::Status : Swift::Hashable {}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::IdentityDocumentPresentmentError.IdentityDocumentServices::Code : Swift::Equatable {}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::IdentityDocumentPresentmentError.IdentityDocumentServices::Code : Swift::Hashable {}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::IdentityDocumentPresentmentError.IdentityDocumentServices::Code : Swift::RawRepresentable {}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::IdentityDocumentProviderRegistrationStore.IdentityDocumentServices::RegistrationError : Swift::Equatable {}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServices::IdentityDocumentProviderRegistrationStore.IdentityDocumentServices::RegistrationError : Swift::Hashable {}

@@ -1,0 +1,238 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.4 (swiftlang-6.4.4.3.15 clang-2100.5.3.3)
+// swift-module-flags: -target arm64e-apple-ios27.3 -enable-objc-interop -target-arch-variant arm64e.x1 -enable-library-evolution -language-mode 6 -O -library-level api -enable-upcoming-feature InternalImportsByDefault -enable-upcoming-feature MemberImportVisibility -enable-experimental-feature DebugDescriptionMacro -user-module-version 9.206 -module-name IdentityDocumentServicesUI
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.4
+public import ExtensionKit
+public import Foundation
+public import IdentityDocumentServices
+public import Swift
+public import SwiftUI
+public import UIKit
+public import _Concurrency
+public import _StringProcessing
+public import _SwiftConcurrencyShims
+public typealias IdentityDocumentPresentationAnchor = UIKit::UIWindow
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+@_Concurrency::MainActor public protocol IdentityDocumentPresentmentControllerPresentationContextProviding : AnyObject {
+  @_Concurrency::MainActor func presentationAnchorForPresentmentController(_ presentmentController: any IdentityDocumentServicesUI::IdentityDocumentPresentmentControlling) -> IdentityDocumentServicesUI::IdentityDocumentPresentationAnchor?
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+@_Concurrency::MainActor public protocol IdentityDocumentPresentmentControlling {
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+@_Concurrency::MainActor final public class IdentityDocumentWebPresentmentController : IdentityDocumentServicesUI::IdentityDocumentPresentmentControlling {
+  @_Concurrency::MainActor weak final public var delegate: (any IdentityDocumentServicesUI::IdentityDocumentWebPresentmentControllerDelegate)?
+  @_Concurrency::MainActor weak final public var presentationContextProvider: (any IdentityDocumentServicesUI::IdentityDocumentPresentmentControllerPresentationContextProviding)?
+  @_Concurrency::MainActor public init()
+  @_Concurrency::MainActor final public func performRequests(_ requests: [any IdentityDocumentServices::IdentityDocumentWebPresentmentRequest], origin: Foundation::URL) async throws -> any IdentityDocumentServices::IdentityDocumentWebPresentmentResponse
+  @objc deinit
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+@_Concurrency::MainActor public protocol IdentityDocumentWebPresentmentControllerDelegate : AnyObject {
+  @_Concurrency::MainActor func rawRequestsForWebPresentmentController(_ webPresentmentController: IdentityDocumentServicesUI::IdentityDocumentWebPresentmentController) async -> [IdentityDocumentServices::IdentityDocumentWebPresentmentRawRequest]
+}
+@available(iOS 27.3, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct ISO18013MobileDocumentRawRequestContext : Swift::Sendable {
+  public let requestData: Foundation::Data
+  public let requestingWebsiteOrigin: Foundation::URL?
+  public func sendResponse(_ response: IdentityDocumentServices::ISO18013MobileDocumentResponse)
+  public func cancel()
+}
+@available(iOS 27.3, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+@_Concurrency::MainActor @preconcurrency public struct ISO18013MobileDocumentRawRequestScene<Content> : IdentityDocumentServicesUI::IdentityDocumentRequestScene where Content : SwiftUICore::View {
+  @_Concurrency::MainActor @preconcurrency public init(@SwiftUICore::ContentBuilder content: @escaping (IdentityDocumentServicesUI::ISO18013MobileDocumentRawRequestContext) -> Content)
+  @_Concurrency::MainActor @preconcurrency public var body: some ExtensionKit::AppExtensionScene {
+    get
+  }
+  @available(iOS 27.3, *)
+  @available(macOS, unavailable)
+  @available(tvOS, unavailable)
+  @available(watchOS, unavailable)
+  @available(visionOS, unavailable)
+  public typealias Body = @_opaqueReturnTypeOf("$s26IdentityDocumentServicesUI014ISO18013MobileB15RawRequestSceneV4bodyQrvp", 0) __<Content>
+}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct ISO18013MobileDocumentRequestContext : Swift::Sendable {
+  public let requestingWebsiteOrigin: Foundation::URL?
+  public let request: IdentityDocumentServices::ISO18013MobileDocumentRequest
+  public func sendResponse(_ responseHandler: @escaping @Sendable (IdentityDocumentServices::IdentityDocumentWebPresentmentRawRequest) async throws -> IdentityDocumentServices::ISO18013MobileDocumentResponse) async throws
+  public func cancel()
+}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+@_Concurrency::MainActor @preconcurrency public struct ISO18013MobileDocumentRequestScene<Content> : IdentityDocumentServicesUI::IdentityDocumentRequestScene where Content : SwiftUICore::View {
+  @_Concurrency::MainActor @preconcurrency public init(@SwiftUICore::ContentBuilder content: @escaping (IdentityDocumentServicesUI::ISO18013MobileDocumentRequestContext) -> Content)
+  @_Concurrency::MainActor @preconcurrency public var body: some ExtensionKit::AppExtensionScene {
+    get
+  }
+  @available(iOS 26.0, *)
+  @available(macOS, unavailable)
+  @available(tvOS, unavailable)
+  @available(watchOS, unavailable)
+  @available(visionOS, unavailable)
+  public typealias Body = @_opaqueReturnTypeOf("$s26IdentityDocumentServicesUI014ISO18013MobileB12RequestSceneV4bodyQrvp", 0) __<Content>
+}
+@available(iOS 27.3, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+public struct OpenID4VPRawRequestContext : Swift::Sendable {
+  public struct Response : Swift::Sendable {
+    public let responseData: Foundation::Data
+    public init(responseData: Foundation::Data)
+  }
+  public let exchangeProtocol: IdentityDocumentServices::OpenID4VPExchangeProtocolIdentifier
+  public let requestData: Foundation::Data
+  public let requestingWebsiteOrigin: Foundation::URL?
+  public func sendResponse(_ response: IdentityDocumentServicesUI::OpenID4VPRawRequestContext.IdentityDocumentServicesUI::Response)
+  public func cancel()
+}
+@available(iOS 27.3, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+@_Concurrency::MainActor @preconcurrency public struct OpenID4VPRawRequestScene<Content> : IdentityDocumentServicesUI::IdentityDocumentRequestScene where Content : SwiftUICore::View {
+  @_Concurrency::MainActor @preconcurrency public init(@SwiftUICore::ContentBuilder content: @escaping (IdentityDocumentServicesUI::OpenID4VPRawRequestContext) -> Content)
+  @_Concurrency::MainActor @preconcurrency public var body: some ExtensionKit::AppExtensionScene {
+    get
+  }
+  @available(iOS 27.3, *)
+  @available(macOS, unavailable)
+  @available(tvOS, unavailable)
+  @available(watchOS, unavailable)
+  @available(visionOS, unavailable)
+  public typealias Body = @_opaqueReturnTypeOf("$s26IdentityDocumentServicesUI24OpenID4VPRawRequestSceneV4bodyQrvp", 0) __<Content>
+}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+@_Concurrency::MainActor public protocol IdentityDocumentProvider : ExtensionFoundation::AppExtension {
+  associatedtype Body : IdentityDocumentServicesUI::IdentityDocumentRequestScene
+  @IdentityDocumentServicesUI::IdentityDocumentRequestSceneBuilder @_Concurrency::MainActor var body: Self.Body { get }
+  @_Concurrency::MainActor func performRegistrationUpdates() async
+}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServicesUI::IdentityDocumentProvider {
+  @_Concurrency::MainActor public var configuration: ExtensionKit::AppExtensionSceneConfiguration {
+    get
+  }
+}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+@_Concurrency::MainActor @preconcurrency public protocol IdentityDocumentRequestScene : ExtensionKit::AppExtensionScene {
+}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+@_functionBuilder @_Concurrency::MainActor public struct IdentityDocumentRequestSceneBuilder {
+  @_Concurrency::MainActor public static func buildBlock(_ scene: some IdentityDocumentRequestScene) -> some IdentityDocumentServicesUI::IdentityDocumentRequestScene
+  
+  @_Concurrency::MainActor public static func buildBlock(_ s0: some IdentityDocumentRequestScene, _ s1: some IdentityDocumentRequestScene) -> some IdentityDocumentServicesUI::IdentityDocumentRequestScene
+  
+  @_Concurrency::MainActor public static func buildOptional(_ scene: (some IdentityDocumentRequestScene)?) -> some IdentityDocumentServicesUI::IdentityDocumentRequestScene
+  
+  @available(iOS, introduced: 26.0, deprecated: 26.0, obsoleted: 27.3, message: "this code may crash on earlier versions of the OS; specify '#available(iOS 27.3, *)' or newer instead")
+  @_Concurrency::MainActor public static func buildLimitedAvailability(_ scene: some IdentityDocumentRequestScene) -> some IdentityDocumentServicesUI::IdentityDocumentRequestScene
+  
+  @available(iOS 27.3, *)
+  @_alwaysEmitIntoClient @_Concurrency::MainActor public static func buildLimitedAvailability(_ scene: any IdentityDocumentServicesUI::IdentityDocumentRequestScene) -> some IdentityDocumentServicesUI::IdentityDocumentRequestScene {
+        if #unavailable(iOS 27.3) {
+            return buildOptional(ISO18013MobileDocumentRequestScene<EmptyView>?.none)
+        } else {
+            return LimitedAvailabilityIdentityDocumentRequestScene(erasing: scene)
+        }
+    }
+  
+}
+@available(iOS 27.3, *)
+@available(macOS, unavailable)
+@available(visionOS, unavailable)
+@usableFromInline
+@_Concurrency::MainActor @preconcurrency internal struct LimitedAvailabilityIdentityDocumentRequestScene : IdentityDocumentServicesUI::IdentityDocumentRequestScene {
+  @usableFromInline
+  @_Concurrency::MainActor @preconcurrency internal let sceneIdentifiers: [Swift::String]
+  @usableFromInline
+  @_Concurrency::MainActor @preconcurrency internal init(erasing scene: any IdentityDocumentServicesUI::IdentityDocumentRequestScene)
+  @usableFromInline
+  @_Concurrency::MainActor @preconcurrency internal var body: some ExtensionKit::AppExtensionScene {
+    get
+  }
+  @available(iOS 27.3, *)
+  @usableFromInline
+  @available(macOS, unavailable)
+  @available(visionOS, unavailable)
+  internal typealias Body = @_opaqueReturnTypeOf("$s26IdentityDocumentServicesUI019LimitedAvailabilityaB12RequestSceneV4bodyQrvp", 0) __
+}
+@available(iOS 26.0, macOS 26.0, *)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServicesUI::IdentityDocumentWebPresentmentController : Swift::Sendable {}
+@available(iOS 27.3, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServicesUI::ISO18013MobileDocumentRawRequestScene : Swift::Sendable {}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServicesUI::ISO18013MobileDocumentRequestScene : Swift::Sendable {}
+@available(iOS 27.3, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServicesUI::OpenID4VPRawRequestScene : Swift::Sendable {}
+@available(iOS 26.0, *)
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServicesUI::IdentityDocumentRequestSceneBuilder : Swift::Sendable {}
+@available(iOS 27.3, *)
+@available(macOS, unavailable)
+@available(visionOS, unavailable)
+extension IdentityDocumentServicesUI::LimitedAvailabilityIdentityDocumentRequestScene : Swift::Sendable {}

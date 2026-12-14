@@ -1,0 +1,41 @@
+--- !tapi-tbd
+tbd-version:           4
+targets:               [ armv7-ios, armv7s-ios, arm64-ios, arm64e-ios, arm64e.x1-ios ]
+flags:                 [ flat_namespace ]
+install-name:          /System/Library/PrivateFrameworks/NewsDaemon.framework/NewsDaemon
+current-version:       1
+compatibility-version: 1
+exports:
+  - targets:              [ armv7-ios, armv7s-ios, arm64-ios, arm64e-ios, arm64e.x1-ios ]
+    symbols:              [ _NDANFDecodingServiceXPCConnection,
+                            _NDANFDecodingServiceXPCInterface,
+                            _NDAnalyticsMachServiceName,
+                            _NDArticleIDFromAudioContentID,
+                            _NDAudioContentIDFromArticleID,
+                            _NDAudioContentIDPrefix, _NDDownloadMachServiceName,
+                            _NDDownloadServiceHasUnfinishedWorkKey,
+                            _NDDownloadServiceXPCConnection,
+                            _NDDownloadServiceXPCInterface,
+                            _NDLiveActivityMachServiceName,
+                            _NDNewsdDataContainerClass,
+                            _NDNewsdDataContainerIdentifier, _NDNewsdProcessName,
+                            _NDPrepareToAccessNewsdDataContainer,
+                            _NDPushNotificationMachServiceName,
+                            _NDSharedClientLog, _NDSharedServiceLog,
+                            _NDTodayFeedConfigDecodingServiceXPCConnection,
+                            _NDTodayFeedConfigDecodingServiceXPCInterface,
+                            _NDTodayFeedMachServiceName,
+                            _NDURLResolutionMachServiceName,
+                            _NewsDaemonVersionNumber, _NewsDaemonVersionString ]
+    objc-classes:         [ NDANFHelper, NDANFHelperProxy,
+                            NDANFHelperProxyWithFallback, NDAssertion,
+                            NDDownloadLimits, NDDownloadRequest, NDFeedItemPool,
+                            NDFeedItemPoolFetchOptions,
+                            NDManagedFeedItemPoolOptions,
+                            NDProxyScoringServiceConnection,
+                            NDProxyTodayFeedServiceConnection,
+                            NDSystemScheduledWork, NDTodayFeed, NDTodayFeedConfig,
+                            _TtC10NewsDaemon21ProxyFeedPersonalizer,
+                            _TtC10NewsDaemon27LiveActivityScheduleRequest,
+                            _TtC10NewsDaemon27NDScoringServiceEnvironment ]
+...
